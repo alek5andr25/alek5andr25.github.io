@@ -8,7 +8,7 @@
   let ot = new URLSearchParams(location.search).get('ot');
   try { if (goden(ot)) sessionStorage.setItem('ot', ot); else ot = sessionStorage.getItem('ot') } catch (e) {}
   if (goden(ot)) {
-    S.ot = ' (с сайта, метка ' + ot + ')';
+    S.ot = ' (метка ' + ot + ')';   // «с сайта» уже в самом тексте (30.11)
     $$('a[href^="https://t.me/"]').forEach(a => { a.href += encodeURIComponent(S.ot) });
   }
 
@@ -66,6 +66,7 @@
       const video = document.createElement('video');
       Object.assign(video, {muted: true, defaultMuted: true, loop: true, playsInline: true, preload: 'auto'});
       video.setAttribute('aria-hidden', 'true');
+      zastavkaVideo(tile, video);
       video.addEventListener('playing', () => video.classList.add('playing'), {once:true});
       reelOn.set(tile, video);
       tile.querySelector('picture, img').after(video);
@@ -74,6 +75,13 @@
     }
     clearTimeout(reelTimer);
     reelTimer = stopped ? 0 : setTimeout(reelTick, 700);
+  }
+
+  // Ролик плитки сразу показывает уже загруженную заставку и виден с первой секунды: иначе его первый кадр,
+  // появившийся через секунды на медленном интернете, браузер засчитывает как поздний первый экран (проверка 30.11).
+  function zastavkaVideo(tile, video) {
+    const img = tile.querySelector('img');
+    if (img && img.complete && img.currentSrc) { video.poster = img.currentSrc; video.classList.add('s-zast') }
   }
 
   function stopPreview(tile, video) {
@@ -88,6 +96,7 @@
     const video = document.createElement('video');
     Object.assign(video, {muted: true, defaultMuted: true, loop: true, playsInline: true, preload: 'none'});
     video.setAttribute('aria-hidden', 'true');
+    zastavkaVideo(tile, video);
     video.addEventListener('playing', () => video.classList.add('playing'), {once:true});
     active.set(tile, video);
     tile.querySelector('picture, img').after(video);
