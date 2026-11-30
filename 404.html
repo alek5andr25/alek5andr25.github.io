@@ -127,7 +127,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid cur
 .uhero .row{margin-bottom:26px}.ustrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:32px;min-width:0}.ustrip .cap{padding:24px 6px 8px}.ustrip .cap i{font-size:11px;overflow-wrap:anywhere}
 .incl{list-style:none;counter-reset:n}.incl li{counter-increment:n;position:relative;border-top:1px solid var(--line);padding:24px 0 24px 48px;display:flex;flex-direction:column;gap:10px}.incl li::before{content:'0' counter(n);position:absolute;left:0;top:27px;color:var(--muted);font-size:12px}.incl b{font:800 22px/1.1 var(--display);letter-spacing:-.5px}.incl span{font-size:14px;line-height:1.6;color:var(--muted);max-width:48ch}
 .txt p{font-size:16px;line-height:1.75;max-width:65ch;margin-bottom:20px;color:var(--muted)}.other{display:grid;gap:16px}.other a{display:flex;flex-direction:column;gap:12px;padding:28px 0;border-top:1px solid var(--line);text-decoration:none}.other b{font:800 24px/1.1 var(--display);letter-spacing:-.6px}.other span{font-size:15px;line-height:1.6;color:var(--muted);max-width:50ch}
-.player{aspect-ratio:9/16;margin:0 0 28px;width:min(100%,36svh,338px);overflow:hidden;background:var(--graphite)}.player video{width:100%;height:100%;object-fit:contain;display:block}
+.player{aspect-ratio:9/16;margin:0 0 28px;width:min(100%,36svh,338px);overflow:hidden;background:var(--graphite)}.player.gor{aspect-ratio:16/9;width:100%}.player video{width:100%;height:100%;object-fit:contain;display:block}
 .facts{list-style:none;margin-bottom:28px;max-width:650px}.facts li{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.6}.facts b{width:88px;flex:none;color:var(--muted);font-weight:400}
 /* главная 23.11: метод, виды роликов, лесенка, «Ещё делаю»; страница картинок */
 .shagi{list-style:none;display:grid;margin:0 0 26px;counter-reset:shag}
@@ -262,6 +262,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid cur
   .detail-layout>.player{grid-column:2;grid-row:1/6;align-self:stretch;display:grid;place-items:center;
     width:100%;aspect-ratio:auto;height:clamp(340px,64svh,760px);background:var(--graphite);margin:0}
   .detail-layout>.player video{width:auto;max-width:100%;height:100%;min-height:0;aspect-ratio:9/16}
+  .detail-layout>.player.gor{height:auto;align-self:start}
+  .detail-layout>.player.gor video{width:100%;height:auto;aspect-ratio:16/9}
   .detail-layout>:not(.player){grid-column:1}
   .detail-layout .facts{max-width:none;margin:0 0 24px}
   .detail-layout .row{width:100%}
@@ -748,7 +750,7 @@ html {scroll-padding-top:72px}
 .proof-card dt {font-size:.75rem;line-height:1.2;color:var(--muted)}
 .proof-card dd {margin:4px 0 0;font:800 clamp(1.25rem,2.2vw,2rem)/1 var(--display);letter-spacing:-.05em}
 .proof-shot {display:grid;place-items:center;margin-top:12px;min-height:92px;border:1px dashed var(--line);color:var(--muted);text-align:center;padding:10px}
-a.proof-shot {padding:0;border-style:solid}
+.proof-shot.snimok {padding:0;border:0}
 .proof-shot img {display:block;width:100%;height:auto}
 .ph {font:italic 500 .8125rem/1.3 var(--body);letter-spacing:0;color:var(--muted)}
 .proof-card dd .ph {font-size:.8125rem}
