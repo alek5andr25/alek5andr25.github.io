@@ -802,6 +802,32 @@ html {scroll-padding-top:72px}
 .girlyanda i:nth-child(odd) {margin-top:4px}
 @keyframes ogonek {50% {opacity:.3}}
 @media (prefers-reduced-motion:reduce) {.girlyanda i {animation:none}}
+
+/* Ролики — только вертикально 9:16, как их снимали: без обрезки до 4:5, 3:4 и шире (Александр 30.11: «ролики давай в вертикальном
+   формате будем показывать, а то они сейчас как обрезаны 4 на 3»). Первый экран и коллажи страниц услуг — своя композиция, не здесь. */
+.works .tile,.study .tile,.proof-card .tile,.format-piece .tile,.format-piece:first-child .tile,.format-piece:last-child .tile {aspect-ratio:9/16;height:auto}
+.format-piece:first-child,.format-piece:last-child {grid-column:auto}
+.proof-card .zast,.proof-card video,.format-piece:nth-child(2) .zast,.format-piece:nth-child(2) video {object-position:50% 50%}
+@media(min-width:900px) {
+  .study .tile {aspect-ratio:9/16}
+  .formats .format-grid {grid-template-columns:repeat(6,minmax(0,1fr));gap:34px var(--grid-gap)}
+  .format-piece,.format-piece:first-child,.format-piece:last-child {grid-column:auto}
+  .format-piece .tile,.format-piece:first-child .tile,.format-piece:last-child .tile {aspect-ratio:9/16;height:auto}
+  .format-piece h3 {font-size:clamp(17px,1.45vw,25px)}
+  .proof-grid {grid-template-columns:repeat(3,minmax(0,360px))}
+  .works,.polka-ryad.works {grid-template-columns:repeat(auto-fill,minmax(clamp(180px,14vw,250px),1fr))}
+}
+@media(min-width:620px) and (max-width:899px) {
+  .study .tile {aspect-ratio:9/16}
+}
+
+.proof-card dd {white-space:nowrap;font-size:min(2rem,7.2cqi)}   /* «935 тыс.» не переносится в узкой карточке 9:16 */
+/* блок примеров после 9:16 втрое выше прикидки 700 px: без отложенной отрисовки, иначе прокрутка мимо него прыгает,
+   а проверка видит наезд последней «плёнки» ИИ-видео на ссылку ниже (30.11) */
+#raboty.sec {content-visibility:visible}
+/* аватарка кружком вместо «ак» (Александр 30.11: «аватарка, обрежь и закинь на сайт») */
+.photo {border-radius:50%}
+.producer .photo {width:72px;height:72px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://alek5andr25.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Работы", "item": "https://alek5andr25.github.io/raboty/"}, {"@type": "ListItem", "position": 3, "name": "Кот Киса уволился, а начальник остался в телефоне", "item": "https://alek5andr25.github.io/raboty/kisa-uvolilsya/"}]}</script>
 </head>

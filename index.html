@@ -802,6 +802,32 @@ html {scroll-padding-top:72px}
 .girlyanda i:nth-child(odd) {margin-top:4px}
 @keyframes ogonek {50% {opacity:.3}}
 @media (prefers-reduced-motion:reduce) {.girlyanda i {animation:none}}
+
+/* Ролики — только вертикально 9:16, как их снимали: без обрезки до 4:5, 3:4 и шире (Александр 30.11: «ролики давай в вертикальном
+   формате будем показывать, а то они сейчас как обрезаны 4 на 3»). Первый экран и коллажи страниц услуг — своя композиция, не здесь. */
+.works .tile,.study .tile,.proof-card .tile,.format-piece .tile,.format-piece:first-child .tile,.format-piece:last-child .tile {aspect-ratio:9/16;height:auto}
+.format-piece:first-child,.format-piece:last-child {grid-column:auto}
+.proof-card .zast,.proof-card video,.format-piece:nth-child(2) .zast,.format-piece:nth-child(2) video {object-position:50% 50%}
+@media(min-width:900px) {
+  .study .tile {aspect-ratio:9/16}
+  .formats .format-grid {grid-template-columns:repeat(6,minmax(0,1fr));gap:34px var(--grid-gap)}
+  .format-piece,.format-piece:first-child,.format-piece:last-child {grid-column:auto}
+  .format-piece .tile,.format-piece:first-child .tile,.format-piece:last-child .tile {aspect-ratio:9/16;height:auto}
+  .format-piece h3 {font-size:clamp(17px,1.45vw,25px)}
+  .proof-grid {grid-template-columns:repeat(3,minmax(0,360px))}
+  .works,.polka-ryad.works {grid-template-columns:repeat(auto-fill,minmax(clamp(180px,14vw,250px),1fr))}
+}
+@media(min-width:620px) and (max-width:899px) {
+  .study .tile {aspect-ratio:9/16}
+}
+
+.proof-card dd {white-space:nowrap;font-size:min(2rem,7.2cqi)}   /* «935 тыс.» не переносится в узкой карточке 9:16 */
+/* блок примеров после 9:16 втрое выше прикидки 700 px: без отложенной отрисовки, иначе прокрутка мимо него прыгает,
+   а проверка видит наезд последней «плёнки» ИИ-видео на ссылку ниже (30.11) */
+#raboty.sec {content-visibility:visible}
+/* аватарка кружком вместо «ак» (Александр 30.11: «аватарка, обрежь и закинь на сайт») */
+.photo {border-radius:50%}
+.producer .photo {width:72px;height:72px}
 /* Один фильм и две половины одного титра. Граница стоит на месте (ползунок со значком «↔» убран — Александр 24.11: «выглядит неаккуратно»).
    Лента под фильмом — вертикальные ролики целиком, без обрезки (Александр 24.11, карточка 1647: «очень сильно обрезаны»);
    фильм ниже на высоту ленты, чтобы первый экран помещался целиком. */
@@ -905,6 +931,17 @@ html {scroll-padding-top:72px}
 
 html[data-calm] .ai-films figure:nth-child(n) {position:relative;top:auto}
 .ai-films figure:has(:focus-visible) {z-index:2}
+
+/* «ИИ-видео»: ролик целиком по вертикали 9:16 слева, название справа (Александр 30.11: «ролики в вертикальном формате») */
+.ai-films figure,.ai-films figure:nth-child(n) {grid-template-columns:auto minmax(0,1fr)}
+.ai-films figure .tile,.ai-films figure:first-child .tile {aspect-ratio:9/16;width:auto}
+.ai-films figure .zast,.ai-films figure video {object-position:50% 50%}
+@media(max-width:759px) {
+  .ai-films figure,.ai-films figure:nth-child(n) {grid-template-columns:auto minmax(0,1fr)}
+  .ai-films figure .tile,.ai-films figure:first-child .tile {height:clamp(240px,44svh,420px)}
+  .ai-films figcaption b {font-size:clamp(22px,6.4vw,34px)}
+}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://alek5andr25.github.io/#ya", "name": "Александр Кутняк", "jobTitle": "Продюсер роликов", "url": "https://alek5andr25.github.io/", "sameAs": ["https://t.me/alexanderkutnyak"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Александр Кутняк", "url": "https://alek5andr25.github.io/"}</script>
@@ -956,13 +993,13 @@ html[data-calm] .ai-films figure:nth-child(n) {position:relative;top:auto}
   <div class="section-head"><div><p class="kicker">Что сделаем</p><h2 class="headline">Как это выглядит в кадре</h2></div>
     <div></div></div>
   <div class="format-grid" data-storis><article class="format-piece"><a class="tile v" href="/raboty/vecherinki-svoj-chelovek/" data-id="vecherinki-svoj-chelovek" data-ids="vecherinki-svoj-chelovek,dva-puti-rep-ili-yurfak,kisa-uvolilsya,kisa-naushniki,istoriya-zivert" data-src="/r/vecherinki-svoj-chelovek-m.694347b9.mp4" aria-label="Открыть ролик: Мультсериал «Вечеринки» для музыкального сервиса, Мультсериал"><img class="zast" src="/r/vecherinki-svoj-chelovek-m.9b403f48.jpg" srcset="/r/vecherinki-svoj-chelovek-s.5696ba2a.jpg 240w, /r/vecherinki-svoj-chelovek-m.9b403f48.jpg 540w" sizes="(min-width:900px) 40vw, 85vw" alt="" decoding="async" loading="lazy" width="540" height="960"><span class="cap"><i>Мультсериал</i></span></a><h3>Мультсериал с героями</h3></article><article class="format-piece"><a class="tile v" href="/raboty/zimnij-kot/" data-id="zimnij-kot" data-ids="zimnij-kot,obezyanka-v-lifte,kot-budit-v-5-utra,volosy-po-utram" data-src="/r/zimnij-kot-m.77d1bd89.mp4" data-small="/r/zimnij-kot-s.a2049572.mp4" aria-label="Открыть ролик: Клип «Позвони мне, позвони» с котом, 3D-персонаж"><img class="zast" src="/r/zimnij-kot-m.321e96c0.jpg" srcset="/r/zimnij-kot-s.4f265583.jpg 240w, /r/zimnij-kot-m.321e96c0.jpg 540w" sizes="(min-width:900px) 40vw, 85vw" alt="" decoding="async" loading="lazy" width="540" height="960"><span class="cap"><i>3D-персонаж</i></span></a><h3>3D-герой бренда</h3></article><article class="format-piece"><a class="tile v" href="/raboty/muha-v-laboratorii/" data-id="muha-v-laboratorii" data-ids="muha-v-laboratorii,klaviatura-stran,kubok-gorodov,osy-ohrana,pauki-insekticid,tarakany,kubok-gorodov-planeta" data-src="/r/muha-v-laboratorii-m.cd8ff4a9.mp4" aria-label="Открыть ролик: Что будет с мозгом мухи, если включить ей музыку, 3D-анимация"><img class="zast" src="/r/muha-v-laboratorii-m.816c3883.jpg" srcset="/r/muha-v-laboratorii-s.bcddf166.jpg 240w, /r/muha-v-laboratorii-m.816c3883.jpg 540w" sizes="(min-width:900px) 40vw, 85vw" alt="" decoding="async" loading="lazy" width="540" height="960"><span class="cap"><i>3D-анимация</i></span></a><h3>3D-анимация</h3></article><article class="format-piece"><a class="tile v" href="/raboty/tri-mushketera/" data-id="tri-mushketera" data-ids="tri-mushketera,kusok-zemli,klip-kai-angel,a-sneg-idyot,tanec-v-mashine" data-src="/r/tri-mushketera-m.0b8bf636.mp4" data-small="/r/tri-mushketera-s.a45df69c.mp4" aria-label="Открыть ролик: «Три мушкетёра» за минуту: книга в картинках, Мультфильм"><img class="zast" src="/r/tri-mushketera-m.64874fe5.jpg" srcset="/r/tri-mushketera-s.4746272f.jpg 240w, /r/tri-mushketera-m.64874fe5.jpg 540w" sizes="(min-width:900px) 40vw, 85vw" alt="" decoding="async" loading="lazy" width="540" height="960"><span class="cap"><i>Мультфильм</i></span></a><h3>Мультфильм</h3></article><article class="format-piece"><a class="tile v" href="/raboty/kot-prinimaet-zakaz/" data-id="kot-prinimaet-zakaz" data-ids="kot-prinimaet-zakaz,kot-menyaet-obrazy,kot-v-koridore,koty-na-lestnice,kot-poyot,koshka-v-lifte,koshka-ne-golodnaya,koty-goty,lampa-iz-koryagi,lampa-kit-ili-vodolaz,nostalgiya,koty-podsypala,pyos-v-mashine,kostyum-na-hellouin" data-src="/r/kot-prinimaet-zakaz-m.ced2d4b1.mp4" aria-label="Открыть ролик: Кот принимает заказ «разбудить хозяйку», Кино-сцена"><img class="zast" src="/r/kot-prinimaet-zakaz-m.59bab669.jpg" srcset="/r/kot-prinimaet-zakaz-s.836e42b1.jpg 240w, /r/kot-prinimaet-zakaz-m.59bab669.jpg 540w" sizes="(min-width:900px) 40vw, 85vw" alt="" decoding="async" loading="lazy" width="540" height="960"><span class="cap"><i>Кино-сцена</i></span></a><h3>Кино-сцены</h3></article><article class="format-piece"><a class="tile kart" href="/i/k1.a19f4c90.jpg" aria-label="Картинки: открыть примеры">
-          <img class="zast" src="/i/k1-s.7a52e693.jpg" alt="" loading="lazy" decoding="async" width="800" height="343"></a>
+          <img class="zast" src="/i/k1.a19f4c90.jpg" alt="" loading="lazy" decoding="async" width="1600" height="687"></a>
           <h3>Картинки</h3></article></div>
   <section class="ai-films" id="ii-video"><h3>Товар и герой в ИИ-видео</h3><div data-storis><figure><a class="tile v" href="/raboty/ii-duga/" data-id="ii-duga" data-src="/r/ii-duga-b.4b6012c1.mp4" aria-label="Открыть ролик: Тёплая дуга, Предметная реклама"><img class="zast" src="/r/ii-duga-m.cd967a43.jpg" srcset="/r/ii-duga-s.5b12c63b.jpg 240w, /r/ii-duga-m.cd967a43.jpg 540w, /r/ii-duga.afb87ff5.jpg 1080w" sizes="(min-width:760px) 56vw, 100vw" alt="" decoding="async" loading="lazy" width="540" height="960"><span class="cap"><i>Предметная реклама</i></span></a><figcaption><b>Тёплая дуга</b></figcaption></figure><figure><a class="tile v" href="/raboty/ii-poluteni/" data-id="ii-poluteni" data-src="/r/ii-poluteni-b.56aa0504.mp4" aria-label="Открыть ролик: Полутени, Ролик о моде"><img class="zast" src="/r/ii-poluteni-m.da9a853e.jpg" srcset="/r/ii-poluteni-s.a8c54da2.jpg 240w, /r/ii-poluteni-m.da9a853e.jpg 540w, /r/ii-poluteni.60ac2b53.jpg 1080w" sizes="(min-width:760px) 56vw, 100vw" alt="" decoding="async" loading="lazy" width="540" height="960"><span class="cap"><i>Ролик о моде</i></span></a><figcaption><b>Полутени</b></figcaption></figure><figure><a class="tile v" href="/raboty/ii-kurtka/" data-id="ii-kurtka" data-src="/r/ii-kurtka-b.d3728c6e.mp4" aria-label="Открыть ролик: Замшевая куртка, ИИ-аватар"><img class="zast" src="/r/ii-kurtka-m.396a769d.jpg" srcset="/r/ii-kurtka-s.f57cbb3f.jpg 240w, /r/ii-kurtka-m.396a769d.jpg 540w, /r/ii-kurtka.38a1fa5a.jpg 1080w" sizes="(min-width:760px) 56vw, 100vw" alt="" decoding="async" loading="lazy" width="540" height="960"><span class="cap"><i>ИИ-аватар</i></span></a><figcaption><b>Замшевая куртка</b></figcaption></figure></div></section>
   <nav class="format-links" aria-label="Другие примеры"><a class="more" href="/raboty/">Все работы</a></nav>
 </section>
 <section class="sec producer" id="kto"><div><p class="kicker">Обо мне</p><h2 class="headline">Продюсер ваших роликов</h2></div>
-  <div class="producer-copy"><p>Вы обсуждаете со мной задачу и сценарий. Я выбираю подачу и отвечаю за готовый ролик, а после выхода разбираю цифры.</p><div class="me"><div class="monogram" aria-hidden="true">ак<span class="brand-dot"></span></div><div class="nm"><b>Александр Кутняк</b><small>Ролики для бизнеса и каналов</small></div></div></div>
+  <div class="producer-copy"><p>Вы обсуждаете со мной задачу и сценарий. Я выбираю подачу и отвечаю за готовый ролик, а после выхода разбираю цифры.</p><div class="me"><img class="photo" src="/foto.jpg" alt="Александр Кутняк" width="104" height="104" loading="lazy"><div class="nm"><b>Александр Кутняк</b><small>Ролики для бизнеса и каналов</small></div></div></div>
   </section>
 <section class="feature-trial" id="cena">
       <div class="trial-layout"><div class="trial-offer"><h2 class="trial-title"><span class="trial-one">1</span> <span>ролик<br>на пробу</span></h2>

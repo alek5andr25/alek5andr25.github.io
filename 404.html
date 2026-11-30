@@ -802,6 +802,32 @@ html {scroll-padding-top:72px}
 .girlyanda i:nth-child(odd) {margin-top:4px}
 @keyframes ogonek {50% {opacity:.3}}
 @media (prefers-reduced-motion:reduce) {.girlyanda i {animation:none}}
+
+/* Ролики — только вертикально 9:16, как их снимали: без обрезки до 4:5, 3:4 и шире (Александр 30.11: «ролики давай в вертикальном
+   формате будем показывать, а то они сейчас как обрезаны 4 на 3»). Первый экран и коллажи страниц услуг — своя композиция, не здесь. */
+.works .tile,.study .tile,.proof-card .tile,.format-piece .tile,.format-piece:first-child .tile,.format-piece:last-child .tile {aspect-ratio:9/16;height:auto}
+.format-piece:first-child,.format-piece:last-child {grid-column:auto}
+.proof-card .zast,.proof-card video,.format-piece:nth-child(2) .zast,.format-piece:nth-child(2) video {object-position:50% 50%}
+@media(min-width:900px) {
+  .study .tile {aspect-ratio:9/16}
+  .formats .format-grid {grid-template-columns:repeat(6,minmax(0,1fr));gap:34px var(--grid-gap)}
+  .format-piece,.format-piece:first-child,.format-piece:last-child {grid-column:auto}
+  .format-piece .tile,.format-piece:first-child .tile,.format-piece:last-child .tile {aspect-ratio:9/16;height:auto}
+  .format-piece h3 {font-size:clamp(17px,1.45vw,25px)}
+  .proof-grid {grid-template-columns:repeat(3,minmax(0,360px))}
+  .works,.polka-ryad.works {grid-template-columns:repeat(auto-fill,minmax(clamp(180px,14vw,250px),1fr))}
+}
+@media(min-width:620px) and (max-width:899px) {
+  .study .tile {aspect-ratio:9/16}
+}
+
+.proof-card dd {white-space:nowrap;font-size:min(2rem,7.2cqi)}   /* «935 тыс.» не переносится в узкой карточке 9:16 */
+/* блок примеров после 9:16 втрое выше прикидки 700 px: без отложенной отрисовки, иначе прокрутка мимо него прыгает,
+   а проверка видит наезд последней «плёнки» ИИ-видео на ссылку ниже (30.11) */
+#raboty.sec {content-visibility:visible}
+/* аватарка кружком вместо «ак» (Александр 30.11: «аватарка, обрежь и закинь на сайт») */
+.photo {border-radius:50%}
+.producer .photo {width:72px;height:72px}
 /* Один фильм и две половины одного титра. Граница стоит на месте (ползунок со значком «↔» убран — Александр 24.11: «выглядит неаккуратно»).
    Лента под фильмом — вертикальные ролики целиком, без обрезки (Александр 24.11, карточка 1647: «очень сильно обрезаны»);
    фильм ниже на высоту ленты, чтобы первый экран помещался целиком. */
@@ -905,6 +931,17 @@ html {scroll-padding-top:72px}
 
 html[data-calm] .ai-films figure:nth-child(n) {position:relative;top:auto}
 .ai-films figure:has(:focus-visible) {z-index:2}
+
+/* «ИИ-видео»: ролик целиком по вертикали 9:16 слева, название справа (Александр 30.11: «ролики в вертикальном формате») */
+.ai-films figure,.ai-films figure:nth-child(n) {grid-template-columns:auto minmax(0,1fr)}
+.ai-films figure .tile,.ai-films figure:first-child .tile {aspect-ratio:9/16;width:auto}
+.ai-films figure .zast,.ai-films figure video {object-position:50% 50%}
+@media(max-width:759px) {
+  .ai-films figure,.ai-films figure:nth-child(n) {grid-template-columns:auto minmax(0,1fr)}
+  .ai-films figure .tile,.ai-films figure:first-child .tile {height:clamp(240px,44svh,420px)}
+  .ai-films figcaption b {font-size:clamp(22px,6.4vw,34px)}
+}
+
 </style>
 </head>
 <body>
