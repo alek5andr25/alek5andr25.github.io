@@ -12,7 +12,7 @@
     $$('a[href^="https://t.me/"]').forEach(a => { a.href += encodeURIComponent(S.ot) });
   }
 
-  // Заставка работает без скрипта. Один анонс на телефоне, на широком экране — до трёх в «Потоке».
+  // Заставка работает без скрипта. Анонсы: все заметные на экране (до 4 на телефоне, до 8 на компьютере); в «Потоке» на широком экране — до трёх.
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection;
   const calm = () => motion.matches || !!connection?.saveData;
@@ -122,6 +122,10 @@
       const candidates = [...visible.keys()].filter(uncovered).sort((a, b) => visible.get(b) - visible.get(a));
       const first = [document.activeElement, pointed].find(tile => candidates.includes(tile)) || candidates[0];
       if (first) wanted.add(first);
+      // Играют все заметные на экране ролики (Александр 30.11: «по какому принципу… какой-то проигрывается, какой-то нет»):
+      // до 4 на телефоне (лёгкие версии) и до 8 на компьютере, сначала самые заметные.
+      const limit = innerWidth < 700 ? 4 : 8;
+      for (const tile of candidates) { if (wanted.size >= limit) break; if (!tile.closest('.wall')) wanted.add(tile); }
       if (innerWidth >= 700 && first?.closest('.wall')) {
         const cover = candidates.find(tile => tile.parentElement.classList.contains('wall-frame'));
         if (cover) wanted.add(cover);
