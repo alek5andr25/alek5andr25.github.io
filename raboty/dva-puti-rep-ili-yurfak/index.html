@@ -409,7 +409,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid cur
 }
 .study-intro h3 {font:800 clamp(1.9rem,4.1vw,4.8rem)/1.02 var(--display);letter-spacing:-.055em;max-width:18ch;text-wrap:balance}
 .study-intro>p:not(.kicker) {color:var(--linen);margin:14px 0 4px;max-width:42ch;line-height:1.5}
-.study-films {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,18px)}
+.study-films {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,18px);row-gap:clamp(28px,4vw,44px)}
 .study .tile {aspect-ratio:3/4;border-radius:0}
 .study figcaption {padding-top:12px}.study figcaption b,.study figcaption span {display:block}
 .study figcaption span {font-size:.9375rem}
@@ -744,19 +744,23 @@ html {scroll-padding-top:72px}
 .proof-card {scroll-snap-align:start;min-width:0;margin:0}
 .proof-card .tile {aspect-ratio:4/5;border-radius:0}
 .proof-card .zast,.proof-card video {object-position:50% 30%}
-.proof-card figcaption {padding-top:12px}
-.proof-card figcaption>b {display:block;font:800 clamp(1.1rem,1.7vw,1.6rem)/1.12 var(--display);letter-spacing:-.04em;text-wrap:balance}
+.proof-card figcaption {padding-top:12px;container-type:inline-size}
+/* название в одну строку (Александр 30.11: «первый ролик, там название в две строки, хотелось бы в одну»): кегль от ширины карточки,
+   самое длинное — «Нет смысла избавляться от тараканов так», ~20,3 кегля; многоточие — только запас */
+.proof-card figcaption>b {display:block;font:800 min(1.6rem,4.75cqi)/1.12 var(--display);letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .proof-card dl {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
 .proof-card dt {font-size:.75rem;line-height:1.2;color:var(--muted)}
 .proof-card dd {margin:4px 0 0;font:800 clamp(1.25rem,2.2vw,2rem)/1 var(--display);letter-spacing:-.05em}
 .proof-shot {display:grid;place-items:center;margin-top:12px;min-height:92px;border:1px dashed var(--line);color:var(--muted);text-align:center;padding:10px}
 .proof-shot.snimok {padding:0;border:0}
+/* строка цифр — вплотную к своему ролику, до следующего ряда роликов заметно дальше (Александр 30.11, карточка 1871) */
+.proof-shot.stroka {min-height:0;margin-top:0}
+.study figcaption:has(>.stroka:first-child) {padding-top:5px}
 .proof-shot img {display:block;width:100%;height:auto}
 .ph {font:italic 500 .8125rem/1.3 var(--body);letter-spacing:0;color:var(--muted)}
 .proof-card dd .ph {font-size:.8125rem}
 @media(min-width:900px) {
   .proof-grid {grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;margin-inline:0;padding-inline:0;gap:clamp(14px,1.6vw,28px)}
-  .proof-card figcaption>b {min-height:2.24em}
 }
 
 /* Страница «Работы» — полки по приёму (z219 26.11, карточка 1736): до 1000 точек ряд листается вбок, шире — сетка */
@@ -818,7 +822,7 @@ html {scroll-padding-top:72px}
   <a class="all" href="/raboty/">Все работы<span aria-hidden="true"> →</span></a>
 </section>
 </main>
-<footer class="foot"><nav class="fnav" aria-label="Разделы"><a href="/">Главная</a><a href="/roliki-pod-klyuch/">Ролики под ключ</a><a href="/reklama-tovarov/">Реклама товаров</a><a href="/razvitie-kanala/">Развитие и рост канала</a><a href="/raboty/">Работы</a></nav><div class="fline"><span>Александр Кутняк</span><span>2026</span></div></footer>
+<footer class="foot"><nav class="fnav" aria-label="Разделы"><a href="/">Главная</a><a href="/roliki-pod-klyuch/">Ролики под ключ</a><a href="/razvitie-kanala/">Развитие и рост канала</a><a href="/raboty/">Работы</a></nav><div class="fline"><span>Александр Кутняк</span><span>2026</span></div></footer>
 <script>window.S={"tg":"alexanderkutnyak","m":"/r/","t":{"tak":"Здравствуйте, Александр! Мне понравился пример «{rabota}» ({format}). Хочу обсудить ролик для "},"raboty":[{"i":"dva-puti-rep-ili-yurfak","f":"Мультсериал","n":"«Два пути»: рэп или юрфак"},{"i":"vecherinki-svoj-chelovek","f":"Мультсериал","n":"Мультсериал «Вечеринки» для музыкального сервиса"},{"i":"tri-mushketera","f":"Мультфильм","n":"«Три мушкетёра» за минуту: книга в картинках"},{"i":"kot-prinimaet-zakaz","f":"Кино-сцена","n":"Кот принимает заказ «разбудить хозяйку»"},{"i":"zimnij-kot","f":"3D-персонаж","n":"Клип «Позвони мне, позвони» с котом"}],"media":{"dva-puti-rep-ili-yurfak":["/r/dva-puti-rep-ili-yurfak.e3242de8.mp4","/r/dva-puti-rep-ili-yurfak.e47ea03d.jpg"],"vecherinki-svoj-chelovek":["/r/vecherinki-svoj-chelovek.ed6c45a7.mp4","/r/vecherinki-svoj-chelovek.916ff859.jpg"],"tri-mushketera":["/r/tri-mushketera.6aa07fad.mp4","/r/tri-mushketera.b86b7047.jpg"],"kot-prinimaet-zakaz":["/r/kot-prinimaet-zakaz.1f7876bb.mp4","/r/kot-prinimaet-zakaz.b05ee74e.jpg"],"zimnij-kot":["/r/zimnij-kot.6715a680.mp4","/r/zimnij-kot.134d1b35.jpg"]}}</script>
 <script src="/k/storis.a4fc6627.js" defer></script>
 <script src="/k/sajt.4e7288f0.js" defer></script>
